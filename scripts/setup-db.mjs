@@ -168,6 +168,8 @@ const perangkatSeed = [
  */
 function bacaInformasi() {
   const dir = resolve(__dirname, '../content/informasi')
+  // Direktori seed bisa saja tidak ikut terbawa ke image; jangan gagalkan init karenanya.
+  if (!existsSync(dir)) return []
   return readdirSync(dir)
     .filter(nama => nama.endsWith('.md'))
     .map((nama) => {

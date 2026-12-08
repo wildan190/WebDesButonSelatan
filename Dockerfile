@@ -33,6 +33,8 @@ COPY --from=build /app/.output ./.output
 # (dipakai layanan db-init pada docker-compose.yml, tanpa perlu image tambahan).
 COPY --from=build /app/scripts/setup-db.mjs ./.output/server/scripts/setup-db.mjs
 COPY --from=build /app/server/database/schema.sql ./.output/server/database/schema.sql
+# Sertakan konten seed informasi publik agar setup-db.mjs dapat mengisinya.
+COPY --from=build /app/content/informasi ./.output/server/content/informasi
 
 EXPOSE 3000
 
