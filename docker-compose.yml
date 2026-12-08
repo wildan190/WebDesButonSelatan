@@ -11,12 +11,12 @@ services:
       NITRO_PORT: "3000"
       HOST: 0.0.0.0
 
-      # --- Database (MySQL yang dikelola Coolify) ---
+      # --- Database (MySQL resource milik Coolify) ---
       NUXT_DB_HOST: ${NUXT_DB_HOST}
       NUXT_DB_PORT: ${NUXT_DB_PORT:-3306}
       NUXT_DB_USER: ${NUXT_DB_USER}
       NUXT_DB_PASSWORD: ${NUXT_DB_PASSWORD}
-      NUXT_DB_NAME: ${NUXT_DB_NAME:-sistem_desa}
+      NUXT_DB_NAME: ${NUXT_DB_NAME}
 
       # --- Object storage S3-compatible (Neva Objects) ---
       AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID}
@@ -46,3 +46,40 @@ services:
       start_period: 20s
 
     stop_grace_period: 15s
+
+    # Wajib: agar app bisa me-resolve hostname internal resource MySQL Coolify.
+    networks:
+      - coolify
+
+    # Tunggu sampai skema database siap sebelum app dijalankan.
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+
+  # Menyiapkan skema + data awal database (idempoten, aman dijalankan berulang).
+  # Dijalankan sekali setiap deploy lalu berhenti (restart: "no").
+  db-init:
+    image: node:24-slim
+    restart: "no"
+    working_dir: /repo/scripts
+    command:
+      - sh
+      - -c
+      - npm install "mysql2@^3" --no-save --no-audit --no-fund --loglevel=error && node setup-db.mjs
+    environment:
+      NUXT_DB_HOST: ${NUXT_DB_HOST}
+      NUXT_DB_PORT: ${NUXT_DB_PORT:-3306}
+      NUXT_DB_USER: ${NUXT_DB_USER}
+      NUXT_DB_PASSWORD: ${NUXT_DB_PASSWORD}
+      NUXT_DB_NAME: ${NUXT_DB_NAME}
+    volumes:
+      - ./scripts:/repo/scripts
+      - ./server/database:/repo/server/database
+    networks:
+      - coolify
+
+# Network predefined milik Coolify (nama default: "coolify").
+# Ganti bila di Coolify > Settings Anda memakai nama network lain.
+networks:
+  coolify:
+    external: true

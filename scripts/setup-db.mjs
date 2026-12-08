@@ -199,10 +199,23 @@ async function main() {
   })
 
   console.log('→ Membuat skema database...')
+  // Nama database mengikuti NUXT_DB_NAME, sehingga perintah CREATE DATABASE/USE
+  // yang di-hardcode di schema.sql dibuang (mis. Coolify memakai database "default").
   const schema = readFileSync(resolve(__dirname, '../server/database/schema.sql'), 'utf-8')
-  await connection.query(schema)
+    .replace(/CREATE DATABASE[\s\S]*?;/i, '')
+    .replace(/USE\s+`[^`]+`;/i, '')
+
+  try {
+    await connection.query(
+      `CREATE DATABASE IF NOT EXISTS \`${DB.database}\`
+       DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`
+    )
+  } catch (error) {
+    console.warn(`  · Lewati pembuatan database "${DB.database}" (${error?.code || 'tanpa izin CREATE DATABASE'}).`)
+  }
 
   await connection.changeUser({ database: DB.database })
+  await connection.query(schema)
 
   // Migrasi ringan: menambah kolom yang mungkin belum ada pada database lama.
   await pastikanKolom(connection, 'kegiatan', 'foto', '`foto` TEXT AFTER `gambar`')
@@ -223,16 +236,20 @@ async function main() {
     )
   }
 
-  console.log('→ Menyiapkan data kegiatan desa...')
-  // Hapus kegiatan contoh lama agar digantikan kegiatan terbaru.
-  await connection.query('DELETE FROM kegiatan WHERE slug IN (?)', [slugKegiatanLama])
-  for (const k of kegiatanSeed) {
-    await connection.query(
-      `INSERT INTO kegiatan (judul, slug, kategori, ringkasan, deskripsi, anggaran, sumber_dana, pelaksana, status, progres, tanggal_mulai, tanggal_selesai, tahun, lokasi, published)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
-       ON DUPLICATE KEY UPDATE judul = VALUES(judul), kategori = VALUES(kategori), ringkasan = VALUES(ringkasan), deskripsi = VALUES(deskripsi), anggaran = VALUES(anggaran), sumber_dana = VALUES(sumber_dana), pelaksana = VALUES(pelaksana), status = VALUES(status), progres = VALUES(progres), tanggal_mulai = VALUES(tanggal_mulai), tanggal_selesai = VALUES(tanggal_selesai), tahun = VALUES(tahun), lokasi = VALUES(lokasi), published = 1`,
-      [k.judul, k.slug, k.kategori, k.ringkasan, k.deskripsi, k.anggaran, k.sumber_dana, k.pelaksana, k.status, k.progres, k.tanggal_mulai, k.tanggal_selesai, k.tahun, 'Desa Banabungi']
-    )
+  // Hanya diisi saat tabel masih kosong, agar skrip aman dijalankan berulang
+  // (mis. sebagai langkah init pada setiap deploy) tanpa menimpa data yang sudah diubah admin.
+  const [[{ total: kegiatanCount }]] = await connection.query('SELECT COUNT(*) AS total FROM kegiatan')
+  if (kegiatanCount === 0) {
+    console.log('→ Menyiapkan data kegiatan desa...')
+    // Hapus kegiatan contoh lama bila ada, agar digantikan kegiatan terbaru.
+    await connection.query('DELETE FROM kegiatan WHERE slug IN (?)', [slugKegiatanLama])
+    for (const k of kegiatanSeed) {
+      await connection.query(
+        `INSERT INTO kegiatan (judul, slug, kategori, ringkasan, deskripsi, anggaran, sumber_dana, pelaksana, status, progres, tanggal_mulai, tanggal_selesai, tahun, lokasi, published)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)`,
+        [k.judul, k.slug, k.kategori, k.ringkasan, k.deskripsi, k.anggaran, k.sumber_dana, k.pelaksana, k.status, k.progres, k.tanggal_mulai, k.tanggal_selesai, k.tahun, 'Desa Banabungi']
+      )
+    }
   }
 
   const [[{ total: beritaCount }]] = await connection.query('SELECT COUNT(*) AS total FROM berita')
