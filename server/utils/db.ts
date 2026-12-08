@@ -16,7 +16,9 @@ export function usePool(): mysql.Pool {
       password: config.db.password,
       database: config.db.name,
       waitForConnections: true,
-      connectionLimit: 10,
+      // Batasi pool koneksi (traffic situs desa cenderung rendah); tiap koneksi
+      // menambah beban RAM di server MySQL, jadi kecilkan agar lebih hemat.
+      connectionLimit: 5,
       queueLimit: 0,
       charset: 'utf8mb4_general_ci',
       // MySQL 8+/9 memakai caching_sha2_password; izinkan ambil RSA public key saat koneksi non-TLS.

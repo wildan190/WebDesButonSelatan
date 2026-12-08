@@ -10,6 +10,9 @@ services:
       NODE_ENV: production
       NITRO_PORT: "3000"
       HOST: 0.0.0.0
+      # Batasi heap V8 agar pemakaian RAM tetap hemat: saat mendekati batas,
+      # V8 menjalankan GC ketimbang menambah RAM (sisa beban masuk ke swap).
+      NODE_OPTIONS: "--max-old-space-size=384"
 
       # --- Database (MySQL resource milik Coolify) ---
       NUXT_DB_HOST: ${NUXT_DB_HOST}
@@ -29,14 +32,21 @@ services:
     expose:
       - "3000"
 
-    # Batas sumber daya: maksimal 1 CPU dan 800MB RAM untuk container app.
+    # Batas sumber daya: maksimal 1 CPU dan 512MB RAM untuk container app.
     deploy:
       resources:
         limits:
           cpus: "1"
-          memory: 800M
+          memory: 512M
         reservations:
-          memory: 128M
+          memory: 96M
+
+    # Izinkan container memakai swap tanpa batas. Saat RAM menyentuh 512MB,
+    # halaman memori dipindah ke swap (dari pada container langsung dibunuh OOM).
+    memswap_limit: -1
+    # Dorong kernel lebih agresif menukar memori container ini ke swap.
+    # (Diabaikan bila host memakai cgroup v2.)
+    mem_swappiness: 100
 
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
@@ -70,6 +80,15 @@ services:
       NUXT_DB_USER: ${NUXT_DB_USER}
       NUXT_DB_PASSWORD: ${NUXT_DB_PASSWORD}
       NUXT_DB_NAME: ${NUXT_DB_NAME}
+      # Skrip sekali-jalan: heap kecil sudah cukup dan hemat RAM.
+      NODE_OPTIONS: "--max-old-space-size=192"
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 256M
+    memswap_limit: -1
+    mem_swappiness: 100
     networks:
       - coolify
 
