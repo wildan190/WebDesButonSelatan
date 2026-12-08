@@ -176,9 +176,6 @@ async function unggahFoto(event: Event) {
                 No
               </th>
               <th class="px-4 py-3 font-semibold">
-                Urutan
-              </th>
-              <th class="px-4 py-3 font-semibold">
                 Nama
               </th>
               <th class="px-4 py-3 font-semibold">
@@ -202,9 +199,6 @@ async function unggahFoto(event: Event) {
             >
               <td class="w-12 px-4 py-3 text-muted">
                 {{ index + 1 }}
-              </td>
-              <td class="px-4 py-3 text-muted">
-                {{ item.urutan }}
               </td>
               <td class="px-4 py-3">
                 <div class="flex items-center gap-3">
