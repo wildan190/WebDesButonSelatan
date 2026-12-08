@@ -65,4 +65,4 @@ jobs:
             *) echo "COOLIFY_WEBHOOK bukan URL lengkap (harus diawali http:// atau https://). Step dilewati."; exit 0 ;;
           esac
           echo "Memanggil Coolify deploy webhook..."
-          curl -fsSL -X GET "$COOLIFY_WEBHOOK" -H "Authorization: Bearer $COOLIFY_TOKEN"
+          curl -sSL --fail-with-body -X POST "$COOLIFY_WEBHOOK" -H "Authorization: Bearer $COOLIFY_TOKEN"
