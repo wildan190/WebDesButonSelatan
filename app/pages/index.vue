@@ -101,6 +101,7 @@ useSeoMeta({
               :label="item.label"
               :nilai="item.nilai"
               :warna="item.warna"
+              transparan
             />
           </div>
         </div>

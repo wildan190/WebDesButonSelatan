@@ -1,18 +1,28 @@
 <script setup lang="ts">
-withDefaults(defineProps<{
+const props = withDefaults(defineProps<{
   ikon: string
   label: string
   nilai: string | number
   keterangan?: string
   warna?: 'primary' | 'success' | 'warning' | 'info' | 'error' | 'neutral'
+  /** Tampilkan kartu sebagai kaca transparan (cocok di atas hero bergambar). */
+  transparan?: boolean
 }>(), {
   keterangan: '',
-  warna: 'primary'
+  warna: 'primary',
+  transparan: false
 })
+
+const uiCard = computed(() => props.transparan
+  ? {
+      root: 'bg-white/10 ring-1 ring-white/20 backdrop-blur-md shadow-lg',
+      body: 'p-5'
+    }
+  : { body: 'p-5' })
 </script>
 
 <template>
-  <UCard :ui="{ body: 'p-5' }">
+  <UCard :ui="uiCard">
     <div class="flex items-start gap-4">
       <span
         class="flex size-11 shrink-0 items-center justify-center rounded-lg"
@@ -31,15 +41,22 @@ withDefaults(defineProps<{
         />
       </span>
       <div class="min-w-0">
-        <p class="text-sm font-medium text-muted">
+        <p
+          class="text-sm font-medium"
+          :class="transparan ? 'text-white/80' : 'text-muted'"
+        >
           {{ label }}
         </p>
-        <p class="mt-1 truncate text-2xl font-bold text-highlighted">
+        <p
+          class="mt-1 truncate text-2xl font-bold"
+          :class="transparan ? 'text-white' : 'text-highlighted'"
+        >
           {{ nilai }}
         </p>
         <p
           v-if="keterangan"
-          class="mt-0.5 text-xs text-dimmed"
+          class="mt-0.5 text-xs"
+          :class="transparan ? 'text-white/70' : 'text-dimmed'"
         >
           {{ keterangan }}
         </p>
