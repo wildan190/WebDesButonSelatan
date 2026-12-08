@@ -1,0 +1,48 @@
+# Compose untuk deploy di Coolify.
+# Image cukup DI-PULL (sudah di-build oleh GitHub Actions), jadi Coolify tidak melakukan build sama sekali.
+# Isi nilai ${...} lewat menu Environment Variables di Coolify (atau .env pada mesin Coolify).
+services:
+  app:
+    image: ghcr.io/wildan190/webdesbutonselatan:latest
+    restart: unless-stopped
+
+    environment:
+      NODE_ENV: production
+      NITRO_PORT: "3000"
+      HOST: 0.0.0.0
+
+      # --- Database (MySQL yang dikelola Coolify) ---
+      NUXT_DB_HOST: ${NUXT_DB_HOST}
+      NUXT_DB_PORT: ${NUXT_DB_PORT:-3306}
+      NUXT_DB_USER: ${NUXT_DB_USER}
+      NUXT_DB_PASSWORD: ${NUXT_DB_PASSWORD}
+      NUXT_DB_NAME: ${NUXT_DB_NAME:-sistem_desa}
+
+      # --- Object storage S3-compatible (Neva Objects) ---
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY}
+      AWS_DEFAULT_REGION: ${AWS_DEFAULT_REGION:-us-east-1}
+      AWS_BUCKET: ${AWS_BUCKET}
+      AWS_ENDPOINT: ${AWS_ENDPOINT}
+      AWS_USE_PATH_STYLE_ENDPOINT: ${AWS_USE_PATH_STYLE_ENDPOINT:-true}
+
+    expose:
+      - "3000"
+
+    # Batas sumber daya: maksimal 1 CPU dan 800MB RAM untuk container app.
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 800M
+        reservations:
+          memory: 128M
+
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+    stop_grace_period: 15s

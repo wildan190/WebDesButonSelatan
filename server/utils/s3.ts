@@ -13,7 +13,18 @@ interface KonfigurasiS3 {
 let klien: S3Client | null = null
 
 function konfigurasiS3(): KonfigurasiS3 {
-  return useRuntimeConfig().s3 as KonfigurasiS3
+  const cfg = useRuntimeConfig().s3 as Partial<KonfigurasiS3>
+
+  // Nilai runtimeConfig dipakai lebih dulu; jika kosong (mis. saat build di CI tanpa env),
+  // jatuh ke environment variable AWS_* yang diisi kontainer saat deploy.
+  return {
+    accessKeyId: cfg.accessKeyId || process.env.AWS_ACCESS_KEY_ID || '',
+    secretAccessKey: cfg.secretAccessKey || process.env.AWS_SECRET_ACCESS_KEY || '',
+    region: cfg.region || process.env.AWS_DEFAULT_REGION || 'us-east-1',
+    bucket: cfg.bucket || process.env.AWS_BUCKET || '',
+    endpoint: cfg.endpoint || process.env.AWS_ENDPOINT || '',
+    forcePathStyle: cfg.forcePathStyle || process.env.AWS_USE_PATH_STYLE_ENDPOINT === 'true'
+  }
 }
 
 /** Klien S3 tunggal (di-cache) untuk object storage S3-compatible. */
