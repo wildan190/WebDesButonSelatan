@@ -203,6 +203,8 @@ async function main() {
     port: DB.port,
     user: DB.user,
     password: DB.password,
+    // MySQL 8+/9 memakai caching_sha2_password; izinkan ambil RSA public key saat koneksi non-TLS.
+    allowPublicKeyRetrieval: true,
     multipleStatements: true
   })
 

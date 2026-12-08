@@ -19,6 +19,8 @@ export function usePool(): mysql.Pool {
       connectionLimit: 10,
       queueLimit: 0,
       charset: 'utf8mb4_general_ci',
+      // MySQL 8+/9 memakai caching_sha2_password; izinkan ambil RSA public key saat koneksi non-TLS.
+      allowPublicKeyRetrieval: true,
       // Mengembalikan DATE/DATETIME sebagai string agar nilai tanggal tidak bergeser oleh zona waktu.
       dateStrings: true
     })
