@@ -197,6 +197,7 @@ function bacaInformasi() {
 }
 
 async function main() {
+  console.log(`→ Menghubungkan ke MySQL ${DB.host}:${DB.port} (user: ${DB.user}, database: ${DB.database})...`)
   const connection = await mysql.createConnection({
     host: DB.host,
     port: DB.port,
@@ -366,5 +367,7 @@ Masyarakat diimbau membawa buku KIA dan Kartu Menuju Sehat (KMS).`,
 
 main().catch((error) => {
   console.error('\n✗ Gagal setup database:', error.message)
+  if (error.code) console.error('  Kode:', error.code)
+  if (error.sqlMessage) console.error('  SQL :', error.sqlMessage)
   process.exit(1)
 })
