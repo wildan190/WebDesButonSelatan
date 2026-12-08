@@ -58,6 +58,11 @@ jobs:
           cache-to: type=gha,mode=max
 
       - name: Picu deploy di Coolify
-        if: ${{ env.COOLIFY_WEBHOOK != '' && github.ref == 'refs/heads/master' }}
+        if: ${{ env.COOLIFY_WEBHOOK != '' && env.COOLIFY_TOKEN != '' && github.ref == 'refs/heads/master' }}
         run: |
+          case "$COOLIFY_WEBHOOK" in
+            http://*|https://*) ;;
+            *) echo "COOLIFY_WEBHOOK bukan URL lengkap (harus diawali http:// atau https://). Step dilewati."; exit 0 ;;
+          esac
+          echo "Memanggil Coolify deploy webhook..."
           curl -fsSL -X GET "$COOLIFY_WEBHOOK" -H "Authorization: Bearer $COOLIFY_TOKEN"
