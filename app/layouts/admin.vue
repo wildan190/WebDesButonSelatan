@@ -41,7 +41,7 @@ watch(() => route.fullPath, () => {
 
 <template>
   <div class="min-h-screen bg-muted">
-    <aside class="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-default bg-default lg:flex">
+    <aside class="fixed inset-y-0 left-0 z-30 hidden w-72 flex-col border-r border-default bg-default lg:flex">
       <div class="flex h-16 items-center border-b border-default px-5">
         <NuxtLink
           to="/admin"
@@ -126,7 +126,7 @@ watch(() => route.fullPath, () => {
       </template>
     </UModal>
 
-    <div class="lg:pl-64">
+    <div class="lg:pl-72">
       <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
         <slot />
       </div>
