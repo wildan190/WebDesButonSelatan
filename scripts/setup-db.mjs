@@ -1,10 +1,17 @@
-import { readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, resolve } from 'node:path'
 import { randomBytes, scryptSync } from 'node:crypto'
 import mysql from 'mysql2/promise'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
+
+// Skema dapat berada di repo (scripts/ -> ../server/database) atau di dalam image
+// hasil build (.output/server/scripts -> ../database). Pilih yang tersedia.
+const jalurSchema = [
+  resolve(__dirname, '../server/database/schema.sql'),
+  resolve(__dirname, '../database/schema.sql')
+].find(jalur => existsSync(jalur))
 
 const DB = {
   host: process.env.NUXT_DB_HOST || '127.0.0.1',
@@ -199,9 +206,12 @@ async function main() {
   })
 
   console.log('→ Membuat skema database...')
+  if (!jalurSchema) {
+    throw new Error('File skema (schema.sql) tidak ditemukan.')
+  }
   // Nama database mengikuti NUXT_DB_NAME, sehingga perintah CREATE DATABASE/USE
   // yang di-hardcode di schema.sql dibuang (mis. Coolify memakai database "default").
-  const schema = readFileSync(resolve(__dirname, '../server/database/schema.sql'), 'utf-8')
+  const schema = readFileSync(jalurSchema, 'utf-8')
     .replace(/CREATE DATABASE[\s\S]*?;/i, '')
     .replace(/USE\s+`[^`]+`;/i, '')
 

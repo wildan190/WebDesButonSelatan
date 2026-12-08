@@ -29,6 +29,11 @@ WORKDIR /app
 # Keluaran Nitro (.output) sudah self-contained, tidak perlu node_modules.
 COPY --from=build /app/.output ./.output
 
+# Sertakan skrip init database agar bisa dijalankan langsung dari image ini
+# (dipakai layanan db-init pada docker-compose.yml, tanpa perlu image tambahan).
+COPY --from=build /app/scripts/setup-db.mjs ./.output/server/scripts/setup-db.mjs
+COPY --from=build /app/server/database/schema.sql ./.output/server/database/schema.sql
+
 EXPOSE 3000
 
 CMD ["node", ".output/server/index.mjs"]

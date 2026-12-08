@@ -57,24 +57,19 @@ services:
         condition: service_completed_successfully
 
   # Menyiapkan skema + data awal database (idempoten, aman dijalankan berulang).
-  # Dijalankan sekali setiap deploy lalu berhenti (restart: "no").
+  # Memakai image app yang sama (sudah tersedia di GHCR) sehingga tidak perlu
+  # menarik image lain dari Docker Hub. Dijalankan sekali lalu berhenti.
   db-init:
-    image: node:24-slim
+    image: ghcr.io/wildan190/webdesbutonselatan:latest
     restart: "no"
-    working_dir: /repo/scripts
-    command:
-      - sh
-      - -c
-      - npm install "mysql2@^3" --no-save --no-audit --no-fund --loglevel=error && node setup-db.mjs
+    working_dir: /app
+    command: ["node", ".output/server/scripts/setup-db.mjs"]
     environment:
       NUXT_DB_HOST: ${NUXT_DB_HOST}
       NUXT_DB_PORT: ${NUXT_DB_PORT:-3306}
       NUXT_DB_USER: ${NUXT_DB_USER}
       NUXT_DB_PASSWORD: ${NUXT_DB_PASSWORD}
       NUXT_DB_NAME: ${NUXT_DB_NAME}
-    volumes:
-      - ./scripts:/repo/scripts
-      - ./server/database:/repo/server/database
     networks:
       - coolify
 
