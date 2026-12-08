@@ -37,7 +37,9 @@ export async function createSession(event: H3Event, userId: number): Promise<str
     sameSite: 'lax',
     path: '/',
     maxAge: ttl,
-    secure: !import.meta.dev
+    // Tandai Secure hanya bila permintaan benar-benar lewat HTTPS.
+    // Bila dipaksa Secure di atas HTTP, browser membuang cookie sehingga login selalu gagal.
+    secure: getRequestProtocol(event) === 'https'
   })
 
   return id
