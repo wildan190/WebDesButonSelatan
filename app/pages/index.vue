@@ -20,10 +20,9 @@ const ringkasBerita = computed(() => berita.value?.data ?? [])
 const ringkasBumdes = computed(() => bumdes.value?.data ?? [])
 const ringkasPengumuman = computed(() => pengumuman.value?.data ?? [])
 
-// Latar hero berupa foto suasana desa pesisir agar beranda terasa mencerminkan desa.
-const gambarHero = `https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=${encodeURIComponent(
-  'aerial view of a tropical coastal village in Buton Island Indonesia, white sand beach, clear turquoise sea, coconut palm trees, small traditional houses with tin roofs, green hills, fishing boats, blue sky, sunny day, photorealistic, cinematic lighting, high detail'
-)}&image_size=landscape_16_9`
+// Latar hero memakai foto desa bawaan. Bila admin mengunggah gambar hero sendiri
+// (pengaturan `gambar_hero`), gambar itu yang dipakai dan foto bawaan menjadi cadangan.
+const gambarHero = computed(() => pengaturan.value.gambar_hero || '/img/Pedesaan.jpg')
 
 const statistikDesa = computed(() => [
   { ikon: 'i-lucide-users', label: 'Jumlah Penduduk', nilai: formatAngka(pengaturan.value.jumlah_penduduk) + ' jiwa', warna: 'primary' as const },
