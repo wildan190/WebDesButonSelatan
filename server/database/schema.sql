@@ -196,3 +196,21 @@ CREATE TABLE IF NOT EXISTS `pengaduan` (
   PRIMARY KEY (`id`),
   KEY `idx_pengaduan_status` (`status`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ------------------------------------------------------------
+-- Galeri foto desa (dikelola lewat panel admin)
+-- ------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS `galeri` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `judul` VARCHAR(200) NOT NULL,
+  `kategori` VARCHAR(80) DEFAULT NULL,
+  `deskripsi` TEXT,
+  `gambar` VARCHAR(255) NOT NULL,
+  `tanggal` DATE DEFAULT NULL,
+  `published` TINYINT(1) NOT NULL DEFAULT 1,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_galeri_kategori` (`kategori`),
+  KEY `idx_galeri_tanggal` (`tanggal`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

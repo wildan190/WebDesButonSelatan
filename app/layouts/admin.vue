@@ -13,6 +13,7 @@ const menu = [
   { label: 'Berita & Pengumuman', icon: 'i-lucide-newspaper', to: '/admin/berita' },
   { label: 'Pengumuman', icon: 'i-lucide-megaphone', to: '/admin/pengumuman' },
   { label: 'Informasi Publik', icon: 'i-lucide-file-text', to: '/admin/informasi' },
+  { label: 'Galeri', icon: 'i-lucide-images', to: '/admin/galeri' },
   { label: 'BUMDes', icon: 'i-lucide-store', to: '/admin/bumdes' },
   { label: 'Perangkat Desa', icon: 'i-lucide-users', to: '/admin/perangkat' },
   { label: 'Pengaduan Warga', icon: 'i-lucide-message-square-warning', to: '/admin/pengaduan' },

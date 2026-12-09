@@ -101,3 +101,13 @@ export interface PengaduanItem {
   status: string
   created_at: string
 }
+
+export interface GaleriItem {
+  id: number
+  judul: string
+  kategori: string | null
+  deskripsi: string | null
+  gambar: string
+  tanggal: string | null
+  published: number | boolean
+}

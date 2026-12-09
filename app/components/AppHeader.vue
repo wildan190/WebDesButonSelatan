@@ -7,6 +7,7 @@ const links = [
   { label: 'Pengumuman', to: '/pengumuman' },
   { label: 'BUMDes', to: '/bumdes' },
   { label: 'Informasi', to: '/informasi' },
+  { label: 'Galeri', to: '/galeri' },
   { label: 'Kontak', to: '/kontak' }
 ]
 

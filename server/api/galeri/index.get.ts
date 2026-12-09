@@ -1,0 +1,11 @@
+export default defineEventHandler(async (event) => {
+  const query = getQuery(event)
+
+  return findGaleriList({
+    kategori: query.kategori as string | undefined,
+    q: query.q as string | undefined,
+    publishedOnly: true,
+    limit: query.limit ? Number(query.limit) : undefined,
+    offset: query.offset ? Number(query.offset) : undefined
+  })
+})
