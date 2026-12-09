@@ -52,7 +52,14 @@ export default defineNuxtConfig({
       forcePathStyle: process.env.AWS_USE_PATH_STYLE_ENDPOINT === 'true'
     },
     sessionCookie: 'sid_desa',
-    sessionTtlSeconds: 60 * 60 * 8
+    sessionTtlSeconds: 60 * 60 * 8,
+
+    // URL publik situs untuk keperluan SEO (canonical, Open Graph, sitemap).
+    // Diisi lewat env `NUXT_PUBLIC_SITE_URL`, mis. https://desa.example.id
+    // Bila kosong, URL diambil dari origin permintaan saat runtime.
+    public: {
+      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || ''
+    }
   },
 
   compatibilityDate: '2026-06-30',

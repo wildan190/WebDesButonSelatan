@@ -29,9 +29,9 @@ watch([kategori, q], () => {
   page.value = 1
 })
 
-useSeoMeta({
-  title: 'Berita & Pengumuman Desa',
-  description: 'Berita, pengumuman, dan informasi terbaru seputar pemerintahan desa.'
+useSeo({
+  judul: 'Berita & Pengumuman Desa',
+  deskripsi: 'Berita, pengumuman, dan informasi terbaru seputar pemerintahan desa.'
 })
 </script>
 

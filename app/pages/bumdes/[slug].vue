@@ -16,9 +16,11 @@ const daftarProduk = computed(() =>
     .filter(Boolean)
 )
 
-useSeoMeta({
-  title: `${item.value.nama} - BUMDes Desa`,
-  description: item.value.deskripsi || item.value.nama
+useSeo({
+  judul: item.value.nama,
+  deskripsi: item.value.deskripsi || item.value.nama,
+  gambar: item.value.gambar,
+  tipe: 'article'
 })
 </script>
 

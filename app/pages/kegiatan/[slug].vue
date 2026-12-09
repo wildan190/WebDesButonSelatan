@@ -25,9 +25,12 @@ const informasi = computed(() => [
   { ikon: 'i-lucide-calendar-days', label: 'Tahun Anggaran', nilai: item.value.tahun ? String(item.value.tahun) : null }
 ].filter(r => r.nilai))
 
-useSeoMeta({
-  title: `${item.value.judul} - Kegiatan Desa`,
-  description: item.value.ringkasan || item.value.judul
+useSeo({
+  judul: item.value.judul,
+  deskripsi: item.value.ringkasan || item.value.judul,
+  gambar: item.value.gambar,
+  tipe: 'article',
+  terbit: item.value.tanggal_mulai
 })
 </script>
 

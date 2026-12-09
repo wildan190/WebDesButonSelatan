@@ -65,9 +65,9 @@ async function kirim() {
   }
 }
 
-useSeoMeta({
-  title: 'Kontak & Pengaduan - Sistem Informasi Desa',
-  description: 'Hubungi Pemerintah Desa dan sampaikan aspirasi atau pengaduan Anda.'
+useSeo({
+  judul: 'Kontak & Pengaduan',
+  deskripsi: 'Hubungi Pemerintah Desa dan sampaikan aspirasi atau pengaduan Anda.'
 })
 </script>
 

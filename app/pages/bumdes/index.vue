@@ -3,9 +3,9 @@ const { data, pending } = await useFetch('/api/bumdes', { query: { limit: 50 } }
 
 const daftar = computed(() => data.value?.data ?? [])
 
-useSeoMeta({
-  title: 'BUMDes - Badan Usaha Milik Desa',
-  description: 'Unit usaha Badan Usaha Milik Desa yang menggerakkan perekonomian desa.'
+useSeo({
+  judul: 'BUMDes - Badan Usaha Milik Desa',
+  deskripsi: 'Unit usaha Badan Usaha Milik Desa yang menggerakkan perekonomian desa.'
 })
 </script>
 

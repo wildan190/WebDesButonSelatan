@@ -5,9 +5,9 @@ const { data: hasil } = await useFetch('/api/pengumuman', {
 
 const daftar = computed(() => hasil.value?.data ?? [])
 
-useSeoMeta({
-  title: 'Pengumuman Desa',
-  description: 'Pengumuman dan pemberitahuan resmi Pemerintah Desa.'
+useSeo({
+  judul: 'Pengumuman Desa',
+  deskripsi: 'Pengumuman dan pemberitahuan resmi Pemerintah Desa.'
 })
 </script>
 

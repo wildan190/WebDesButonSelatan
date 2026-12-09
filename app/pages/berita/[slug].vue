@@ -32,9 +32,13 @@ if (!berita.value) {
 
 const item = computed(() => berita.value!)
 
-useSeoMeta({
-  title: `${item.value.judul} - Berita Desa`,
-  description: item.value.ringkasan || item.value.judul
+useSeo({
+  judul: item.value.judul,
+  deskripsi: item.value.ringkasan || item.value.judul,
+  gambar: item.value.gambar,
+  tipe: 'article',
+  terbit: item.value.tanggal,
+  penulis: item.value.penulis
 })
 </script>
 

@@ -49,9 +49,11 @@ function bukaGaleri(item: GaleriItem) {
   galeriTerpilih.value = item
 }
 
-useSeoMeta({
-  title: `${namaDesa.value} - Sistem Informasi Desa`,
-  description: `Portal resmi ${namaDesa.value}, ${pengaturan.value.kecamatan || ''}, ${pengaturan.value.kabupaten || ''}. Informasi pembangunan, berita, dan pelayanan desa.`
+useSeo({
+  judul: `${namaDesa.value} - Sistem Informasi Desa`,
+  tanpaSufiks: true,
+  gambar: gambarHero.value,
+  deskripsi: `Portal resmi ${namaDesa.value}, ${pengaturan.value.kecamatan || ''}, ${pengaturan.value.kabupaten || ''}. Informasi pembangunan, berita, dan pelayanan desa.`
 })
 </script>
 

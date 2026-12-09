@@ -14,6 +14,10 @@ services:
       # V8 menjalankan GC ketimbang menambah RAM (sisa beban masuk ke swap).
       NODE_OPTIONS: "--max-old-space-size=384"
 
+      # --- SEO: URL publik situs (canonical, Open Graph, sitemap) ---
+      # Isi lewat menu Environment Variables di Coolify, mis. https://desa.example.id
+      NUXT_PUBLIC_SITE_URL: ${NUXT_PUBLIC_SITE_URL:-}
+
       # --- Database (MySQL resource milik Coolify) ---
       NUXT_DB_HOST: ${NUXT_DB_HOST}
       NUXT_DB_PORT: ${NUXT_DB_PORT:-3306}

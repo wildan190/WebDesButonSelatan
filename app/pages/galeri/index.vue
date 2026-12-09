@@ -46,9 +46,9 @@ function buka(item: GaleriFoto) {
   terpilih.value = item
 }
 
-useSeoMeta({
-  title: 'Galeri Desa',
-  description: 'Dokumentasi foto kegiatan, infrastruktur, dan potret Desa Banabungi.'
+useSeo({
+  judul: 'Galeri Desa',
+  deskripsi: 'Dokumentasi foto kegiatan, infrastruktur, dan potret keseharian masyarakat desa.'
 })
 </script>
 

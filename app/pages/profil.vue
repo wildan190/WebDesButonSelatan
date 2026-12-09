@@ -26,9 +26,9 @@ const petaUrl = computed(() => {
   return `https://www.google.com/maps?q=${lat},${lng}&hl=id&z=14&output=embed`
 })
 
-useSeoMeta({
-  title: `Profil Desa - ${namaDesa.value}`,
-  description: `Profil, visi misi, demografi, dan struktur pemerintahan ${namaDesa.value}.`
+useSeo({
+  judul: 'Profil Desa',
+  deskripsi: `Profil, visi misi, demografi, dan struktur pemerintahan ${namaDesa.value}.`
 })
 </script>
 

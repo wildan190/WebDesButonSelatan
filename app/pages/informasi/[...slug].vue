@@ -30,9 +30,11 @@ const doc = computed(() => dokumen.value!)
 // Isi Markdown dirender menjadi struktur MDC agar tampilannya konsisten dengan mesin konten.
 const { body, data: meta } = await parseMarkdown(doc.value.isi || '')
 
-useSeoMeta({
-  title: `${doc.value.judul} - Informasi Desa`,
-  description: doc.value.ringkasan || doc.value.judul
+useSeo({
+  judul: doc.value.judul,
+  deskripsi: doc.value.ringkasan || doc.value.judul,
+  tipe: 'article',
+  terbit: doc.value.tanggal
 })
 </script>
 

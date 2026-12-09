@@ -27,9 +27,9 @@ watch([kategori, q], () => {
   page.value = 1
 })
 
-useSeoMeta({
-  title: 'Kegiatan Pembangunan Desa',
-  description: 'Daftar kegiatan pembangunan infrastruktur dan pemberdayaan masyarakat desa.'
+useSeo({
+  judul: 'Kegiatan Pembangunan Desa',
+  deskripsi: 'Daftar kegiatan pembangunan infrastruktur dan pemberdayaan masyarakat desa.'
 })
 </script>
 
