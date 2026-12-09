@@ -113,7 +113,9 @@ useSeo({
             </div>
 
             <div class="mt-10 border-t border-default pt-6">
+              <ShareButtons :judul="item.judul" />
               <UButton
+                class="mt-6"
                 to="/berita"
                 color="neutral"
                 variant="outline"
