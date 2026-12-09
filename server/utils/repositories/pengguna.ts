@@ -40,6 +40,24 @@ export function findPenggunaByUsername(username: string) {
   return dbQueryOne<PenggunaRow & { password: string }>('SELECT * FROM users WHERE username = ? LIMIT 1', [username])
 }
 
+/** Mencari pengguna berdasarkan username atau email (untuk login). */
+export function findPenggunaByLogin(identifier: string) {
+  return dbQueryOne<PenggunaRow & { password: string }>(
+    'SELECT * FROM users WHERE username = ? OR email = ? LIMIT 1',
+    [identifier, identifier]
+  )
+}
+
+/** Mencari pengguna berdasarkan email (untuk cek keunikan). */
+export function findPenggunaByEmail(email: string) {
+  return dbQueryOne<PenggunaRow>('SELECT id, nama, username, email, role, aktif FROM users WHERE email = ? LIMIT 1', [email])
+}
+
+/** Mengambil hash password milik pengguna tertentu. */
+export function findPenggunaPassword(id: number) {
+  return dbQueryOne<{ password: string }>('SELECT password FROM users WHERE id = ? LIMIT 1', [id])
+}
+
 export async function countPengguna(): Promise<number> {
   const row = await dbQueryOne<{ total: number }>('SELECT COUNT(*) AS total FROM users')
   return Number(row?.total ?? 0)
@@ -80,4 +98,20 @@ export async function updatePengguna(id: number, input: PenggunaInput): Promise<
 
 export function deletePengguna(id: number): Promise<number> {
   return removeById('users', id)
+}
+
+/** Memperbarui profil akun sendiri (nama, username, email). */
+export async function updatePenggunaProfil(
+  id: number,
+  input: { nama: string, username: string, email?: string | null }
+): Promise<void> {
+  await dbExecute(
+    'UPDATE users SET nama = ?, username = ?, email = ? WHERE id = ?',
+    [input.nama.trim(), input.username.trim(), nullable(input.email), id]
+  )
+}
+
+/** Mengganti password akun sendiri. */
+export async function updatePenggunaPassword(id: number, password: string): Promise<void> {
+  await dbExecute('UPDATE users SET password = ? WHERE id = ?', [hashPassword(password), id])
 }

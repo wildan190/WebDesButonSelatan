@@ -18,7 +18,8 @@ const menu = [
   { label: 'Perangkat Desa', icon: 'i-lucide-users', to: '/admin/perangkat' },
   { label: 'Pengaduan Warga', icon: 'i-lucide-message-square-warning', to: '/admin/pengaduan' },
   { label: 'Pengguna', icon: 'i-lucide-user-cog', to: '/admin/pengguna' },
-  { label: 'Pengaturan Desa', icon: 'i-lucide-settings', to: '/admin/pengaturan' }
+  { label: 'Pengaturan Desa', icon: 'i-lucide-settings', to: '/admin/pengaturan' },
+  { label: 'Akun Saya', icon: 'i-lucide-user-round-cog', to: '/admin/akun' }
 ]
 
 // Spasi antar item menu dibuat lebih lega agar sidebar tidak terasa mepet.
@@ -28,7 +29,10 @@ const uiMenu = {
 }
 
 const menuPengguna = [
-  [{ label: 'Lihat Situs', icon: 'i-lucide-external-link', to: '/' }],
+  [
+    { label: 'Akun Saya', icon: 'i-lucide-user-round-cog', to: '/admin/akun' },
+    { label: 'Lihat Situs', icon: 'i-lucide-external-link', to: '/' }
+  ],
   [{ label: 'Keluar', icon: 'i-lucide-log-out', onSelect: () => logout() }]
 ]
 

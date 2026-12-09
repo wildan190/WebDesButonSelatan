@@ -23,7 +23,7 @@ async function masuk() {
     await login(state.username, state.password)
     await navigateTo('/admin')
   } catch (error) {
-    pesanGagal.value = pesanError(error, 'Gagal masuk. Periksa kembali username dan password Anda.')
+    pesanGagal.value = pesanError(error, 'Gagal masuk. Periksa kembali username/email dan password Anda.')
   } finally {
     memuat.value = false
   }
@@ -56,14 +56,14 @@ async function masuk() {
           @submit="masuk"
         >
           <UFormField
-            label="Username"
+            label="Username atau Email"
             name="username"
             required
           >
             <UInput
               v-model="state.username"
               icon="i-lucide-user"
-              placeholder="Masukkan username"
+              placeholder="Masukkan username atau email"
               autocomplete="username"
               size="lg"
               class="w-full"

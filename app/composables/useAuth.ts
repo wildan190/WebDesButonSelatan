@@ -32,10 +32,10 @@ export function useAuth() {
     return user.value
   }
 
-  async function login(username: string, password: string): Promise<AuthUser> {
+  async function login(identifier: string, password: string): Promise<AuthUser> {
     const data = await requestFetch<{ user: AuthUser }>('/api/auth/login', {
       method: 'POST',
-      body: { username, password }
+      body: { username: identifier, password }
     })
     user.value = data.user
     checked.value = true
