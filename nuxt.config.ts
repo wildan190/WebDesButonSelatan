@@ -55,10 +55,9 @@ export default defineNuxtConfig({
     sessionTtlSeconds: 60 * 60 * 8,
 
     // URL publik situs untuk keperluan SEO (canonical, Open Graph, sitemap).
-    // Diisi lewat env `NUXT_PUBLIC_SITE_URL`, mis. https://desa.example.id
-    // Bila kosong, URL diambil dari origin permintaan saat runtime.
+    // Default ke domain resmi; dapat ditimpa lewat env `NUXT_PUBLIC_SITE_URL`.
     public: {
-      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || ''
+      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://desabanabungi.com'
     }
   },
 

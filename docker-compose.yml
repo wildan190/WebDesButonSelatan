@@ -15,8 +15,8 @@ services:
       NODE_OPTIONS: "--max-old-space-size=384"
 
       # --- SEO: URL publik situs (canonical, Open Graph, sitemap) ---
-      # Isi lewat menu Environment Variables di Coolify, mis. https://desa.example.id
-      NUXT_PUBLIC_SITE_URL: ${NUXT_PUBLIC_SITE_URL:-}
+      # Default domain resmi; dapat ditimpa lewat Environment Variables Coolify.
+      NUXT_PUBLIC_SITE_URL: ${NUXT_PUBLIC_SITE_URL:-https://desabanabungi.com}
 
       # --- Database (MySQL resource milik Coolify) ---
       NUXT_DB_HOST: ${NUXT_DB_HOST}
