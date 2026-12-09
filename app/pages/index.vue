@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { GaleriItem } from '#shared/utils/tipe'
+
 const { pengaturan } = usePengaturan()
 
 // Memakai kembali data hasil render server (SSR) saat berpindah halaman,
@@ -13,12 +15,14 @@ const { data: kegiatan } = await useFetch('/api/kegiatan', { query: { limit: 6 }
 const { data: berita } = await useFetch('/api/berita', { query: { limit: 3 }, getCachedData: ambilCache })
 const { data: bumdes } = await useFetch('/api/bumdes', { query: { limit: 3 }, getCachedData: ambilCache })
 const { data: pengumuman } = await useFetch('/api/pengumuman', { query: { limit: 3 }, getCachedData: ambilCache })
+const { data: galeri } = await useFetch('/api/galeri', { query: { limit: 8 }, getCachedData: ambilCache })
 
 const namaDesa = computed(() => pengaturan.value.nama_desa || 'Desa')
 const ringkasKegiatan = computed(() => kegiatan.value?.data ?? [])
 const ringkasBerita = computed(() => berita.value?.data ?? [])
 const ringkasBumdes = computed(() => bumdes.value?.data ?? [])
 const ringkasPengumuman = computed(() => pengumuman.value?.data ?? [])
+const ringkasGaleri = computed<GaleriItem[]>(() => galeri.value?.data ?? [])
 
 // Latar hero memakai foto desa bawaan. Bila admin mengunggah gambar hero sendiri
 // (pengaturan `gambar_hero`), gambar itu yang dipakai dan foto bawaan menjadi cadangan.
@@ -30,6 +34,20 @@ const statistikDesa = computed(() => [
   { ikon: 'i-lucide-map', label: 'Luas Wilayah', nilai: formatAngka(pengaturan.value.luas_wilayah) + ' Ha', warna: 'success' as const },
   { ikon: 'i-lucide-milestone', label: 'Jumlah Dusun', nilai: formatAngka(pengaturan.value.jumlah_dusun) + ' dusun', warna: 'warning' as const }
 ])
+
+// --- Penampil foto galeri (lightbox) -------------------------------------
+const galeriTerpilih = ref<GaleriItem | null>(null)
+
+const penampilTerbuka = computed({
+  get: () => !!galeriTerpilih.value,
+  set: (value: boolean) => {
+    if (!value) galeriTerpilih.value = null
+  }
+})
+
+function bukaGaleri(item: GaleriItem) {
+  galeriTerpilih.value = item
+}
 
 useSeoMeta({
   title: `${namaDesa.value} - Sistem Informasi Desa`,
@@ -386,6 +404,69 @@ useSeoMeta({
       </UContainer>
     </section>
 
+    <!-- Galeri -->
+    <section class="border-y border-default bg-muted py-16">
+      <UContainer>
+        <SectionTitle
+          eyebrow="Dokumentasi"
+          judul="Galeri Desa"
+          deskripsi="Dokumentasi visual kegiatan, pembangunan, dan potret keseharian masyarakat desa."
+        >
+          <template #actions>
+            <UButton
+              to="/galeri"
+              color="neutral"
+              variant="outline"
+              trailing-icon="i-lucide-arrow-right"
+            >
+              Semua Galeri
+            </UButton>
+          </template>
+        </SectionTitle>
+
+        <div
+          v-if="ringkasGaleri.length"
+          class="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4"
+        >
+          <button
+            v-for="item in ringkasGaleri"
+            :key="item.id"
+            type="button"
+            class="group relative aspect-square overflow-hidden rounded-xl border border-default bg-default text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            @click="bukaGaleri(item)"
+          >
+            <img
+              :src="item.gambar"
+              :alt="item.judul"
+              class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+              loading="lazy"
+            >
+            <div class="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/70 via-black/10 to-transparent p-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+              <p class="line-clamp-2 text-sm font-semibold text-white">
+                {{ item.judul }}
+              </p>
+            </div>
+            <UIcon
+              name="i-lucide-expand"
+              class="absolute right-3 top-3 size-5 text-white opacity-0 drop-shadow transition-opacity duration-300 group-hover:opacity-100"
+            />
+          </button>
+        </div>
+        <div
+          v-else
+          class="mt-10"
+        >
+          <UAlert
+            color="neutral"
+            variant="soft"
+            icon="i-lucide-image-off"
+            title="Belum ada foto"
+            description="Galeri desa belum memiliki foto."
+          />
+        </div>
+      </UContainer>
+    </section>
+
     <!-- CTA -->
     <section class="border-t border-default py-16">
       <UContainer>
@@ -420,5 +501,41 @@ useSeoMeta({
         </div>
       </UContainer>
     </section>
+
+    <!-- Penampil foto galeri -->
+    <UModal
+      v-model:open="penampilTerbuka"
+      :ui="{ content: 'max-w-3xl' }"
+    >
+      <template #body>
+        <div v-if="galeriTerpilih">
+          <img
+            :src="galeriTerpilih.gambar"
+            :alt="galeriTerpilih.judul"
+            class="max-h-[70vh] w-full rounded-lg object-contain"
+          >
+          <div class="mt-4 space-y-2">
+            <h2 class="text-lg font-semibold text-highlighted">
+              {{ galeriTerpilih.judul }}
+            </h2>
+            <div class="flex flex-wrap items-center gap-3 text-sm text-muted">
+              <UBadge
+                v-if="galeriTerpilih.kategori"
+                color="primary"
+                variant="soft"
+                :label="labelKategoriGaleri(galeriTerpilih.kategori)"
+              />
+              <span v-if="galeriTerpilih.tanggal">{{ formatTanggal(galeriTerpilih.tanggal) }}</span>
+            </div>
+            <p
+              v-if="galeriTerpilih.deskripsi"
+              class="text-sm leading-relaxed text-muted"
+            >
+              {{ galeriTerpilih.deskripsi }}
+            </p>
+          </div>
+        </div>
+      </template>
+    </UModal>
   </div>
 </template>
